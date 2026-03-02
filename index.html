@@ -1,0 +1,873 @@
+<!DOCTYPE html>
+<html lang="en">
+<head> 
+<meta charset="UTF-8">
+<title>SDIHS | TLEvers</title>
+
+<style>
+<script>
+function showAnswers(answerId) {
+    document.getElementById(answerId).style.display = "block";
+}
+</script>
+
+body {
+    margin: 0;
+    font-family: 'Segoe UI', Arial, sans-serif;
+    background-color: #FFF0F5;
+}
+
+/* HEADER */
+header {
+    background: linear-gradient(to right, #50C878, #228B22);
+    color: white;
+    text-align: center;
+    padding: 25px;
+}
+
+header h1 {
+    margin: 0;
+    font-size: 45px;
+}
+
+header h2 {
+    margin: 5px 0 0;
+    font-weight: normal;
+}
+
+/* NAVIGATION */
+.nav {
+    list-style: none;
+    display: flex;
+    justify-content: center;
+    background-color: #98FB98;
+    margin: 0;
+    padding: 0;
+}
+
+.nav li {
+    position: relative;
+}
+
+.nav a {
+    display: block;
+    padding: 14px 20px;
+    text-decoration: none;
+    color: #8B004F;
+    font-weight: bold;
+}
+
+.nav a:hover {
+    background-color: #FF69B4;
+    color: white;
+    border-radius: 20px;
+}
+
+/* DROPDOWN */
+.dropdown-content {
+    display: none;
+    position: absolute;
+    background-color: #50C878;
+    min-width: 160px;
+    border-radius: 10px;
+    box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+}
+
+.dropdown-content a {
+    padding: 10px;
+}
+
+.dropdown:hover .dropdown-content {
+    display: block;
+}
+
+/* LAYOUT */
+.container {
+    display: flex;
+    margin: 20px;
+}
+
+/* SIDEBAR */
+.sidebar {
+    width: 25%;
+    background-color: #32CD32;
+    padding: 20px;
+    border-radius: 20px;
+}
+
+.sidebar a {
+    display: block;
+    padding: 12px;
+    margin-bottom: 10px;
+    text-decoration: none;
+    color: #8B004F;
+    background-color: #C1E1C1;
+    border-radius: 15px;
+    text-align: center;
+    font-weight: bold;
+}
+
+.sidebar a:hover {
+    background-color: #FF69B4;
+    color: white;
+}
+
+/* CONTENT */
+article {
+    width: 75%;
+    background-color: white;
+    padding: 25px;
+    margin-left: 20px;
+    border-radius: 25px;
+    box-shadow: 0 6px 10px rgba(0,0,0,0.1);
+}
+
+article h2 {
+    color: #8B004F;
+}
+
+/* FOOTER */
+footer {
+    background-color: #B2E6CE;
+    text-align: center;
+    padding: 12px;
+    color: #8B004F;
+    margin-top: 20px;
+}
+
+<script>
+function checkActivity1(){
+  const answers = [
+    "knife","spoon","fork","pan","pot",
+    "plate","glass","stove","refrigerator","cutting board"
+  ];
+
+  for(let i=1;i<=10;i++){
+    let input = document.getElementById("a"+i).value.toLowerCase();
+    let result = document.getElementById("r"+i);
+
+    result.innerHTML =
+      input === answers[i-1]
+        ? "<span class='correct'>Correct!</span>"
+        : "<span class='wrong'>Correct answer: "+answers[i-1]+"</span>";
+  }
+}
+
+function checkActivity2(){
+  const answers = ["true","true","false","true","true",
+                   "false","true","true","false","true"];
+
+  for(let i=1;i<=10;i++){
+    let selected = document.querySelector(`input[name="q${i}"]:checked`);
+    let result = document.getElementById("tf"+i);
+
+    result.innerHTML =
+      selected && selected.value === answers[i-1]
+        ? "<span class='correct'>Correct!</span>"
+        : "<span class='wrong'>Correct answer: "+answers[i-1]+"</span>";
+  }
+}
+
+function checkMatch(){
+  document.getElementById("m").innerHTML =
+    document.getElementById("m1").value === "cut"
+      ? "<span class='correct'>Correct!</span>"
+      : "<span class='wrong'>Answer: Cut</span>";
+}
+
+function cw(){
+  document.getElementById("cwr").innerHTML =
+    document.getElementById("cw").value.toLowerCase() === "pan"
+      ? "<span class='correct'>Correct!</span>"
+      : "<span class='wrong'>Answer: Pan</span>";
+}
+
+function quiz(){
+  let a = document.querySelector('input[name="q"]:checked');
+  document.getElementById("qr").innerHTML =
+    a && a.value === "hospitality"
+      ? "<span class='correct'>Correct!</span>"
+      : "<span class='wrong'>Answer: Hospitality</span>";
+}
+
+function fm(){
+  document.getElementById("fmr").innerHTML =
+    document.getElementById("fm").value.toLowerCase() === "hospitality"
+      ? "<span class='correct'>Correct!</span>"
+      : "<span class='wrong'>Correct spelling: Hospitality</span>";
+}
+
+// Activity 3 – Matching
+function checkMatch(){
+  const answers = {
+    m1:"cut",
+    m2:"stir",
+    m3:"pick",
+    m4:"fry",
+    m5:"boil",
+    m6:"serve",
+    m7:"drink",
+    m8:"cook",
+    m9:"store",
+    m10:"chop"
+  };
+
+  for(let i=1;i<=10;i++){
+    let sel = document.getElementById("m"+i).value;
+    let res = document.getElementById("r"+i);
+    res.innerHTML = sel===answers["m"+i]
+      ? "<span class='correct'>Correct!</span>"
+      : "<span class='wrong'>Correct answer: "+answers["m"+i]+"</span>";
+  }
+
+</script>
+function checkActivity1() {
+const answers = ["knife", "spoon", "fork", "pan", "pot", "plate", "glass", "stove", "refrigerator", "cutting board"];
+
+for(let i=1; i<=10; i++) {  
+    const userAnswer = document.getElementById(`a${i}`).value.trim().toLowerCase();  
+    const result = document.getElementById(`r${i}`);  
+    if(userAnswer === answers[i-1].toLowerCase()) {  
+        result.innerHTML = "✅ Correct!";  
+    } else {  
+        result.innerHTML = `❌ Wrong! Answer: ${answers[i-1]}`;  
+    }  
+}
+
+}
+
+function checkActivity2() {
+const answers = ["true", "true", "false", "true", "true"];
+
+for(let i=1; i<=5; i++) {  
+    const options = document.getElementsByName(`q${i}`);  
+    let userAnswer;  
+    options.forEach(opt => { if(opt.checked) userAnswer = opt.value; });  
+    const result = document.getElementById(`tf${i}`);  
+    if(userAnswer === answers[i-1]) {  
+        result.innerHTML = "✅ Correct!";  
+    } else {  
+        result.innerHTML = "❌ Wrong!";  
+    }  
+}
+
+}
+
+function checkMatch() {
+const answers = ["cut", "stir", "pick", "fry", "boil", "serve", "drink", "cook", "store", "chop"];
+
+for(let i=1; i<=10; i++) {  
+    const userAnswer = document.getElementById(`m${i}`).value;  
+    const result = document.getElementById(`r${i}`);  
+    if(userAnswer === answers[i-1]) {  
+        result.innerHTML = "✅ Correct!";  
+    } else {  
+        result.innerHTML = `❌ Wrong! Answer: ${answers[i-1]}`;  
+    }  
+}
+
+}
+
+function cw() {
+const answers = ["pan", "coffee", "ice cream", "bread", "banana", "carrot", "cheese", "rice", "fish", "spaghetti"];
+let resultText = "";
+
+for(let i=1; i<=10; i++) {  
+    const userAnswer = document.getElementById(`cw${i}`).value.trim().toLowerCase();  
+    if(userAnswer === answers[i-1].toLowerCase()) {  
+        resultText += `✅ ${i}: Correct!<br>`;  
+    } else {  
+        resultText += `❌ ${i}: Wrong! Answer: ${answers[i-1]}<br>`;  
+    }  
+}  
+  
+document.getElementById("cwr").innerHTML = resultText;
+
+}
+
+function quiz() {
+const answers = ["hospitality","pan","farm","wheat","ice cream","orange","cow","rice","banana","spaghetti"];
+let resultText = "";
+
+for(let i=1; i<=10; i++) {  
+    const options = document.getElementsByName(`q${i}`);  
+    let userAnswer;  
+    options.forEach(opt => { if(opt.checked) userAnswer = opt.value; });  
+    if(userAnswer === answers[i-1]) {  
+        resultText += `✅ ${i}: Correct!<br>`;  
+    } else {  
+        resultText += `❌ ${i}: Wrong! Answer: ${answers[i-1]}<br>`;  
+    }  
+}  
+  
+document.getElementById("qr").innerHTML = resultText;
+
+}
+
+function fm() {
+const answers = ["hospitality","restaurant","recipe","vegetable","banana","carrot","chicken","tomato","spaghetti","ice cream"];
+let resultText = "";
+
+for(let i=1; i<=10; i++) {  
+    const userAnswer = document.getElementById(`fm${i}`).value.trim().toLowerCase();  
+    if(userAnswer === answers[i-1].toLowerCase()) {  
+        resultText += `✅ ${i}: Correct!<br>`;  
+    } else {  
+        resultText += `❌ ${i}: Wrong! Answer: ${answers[i-1]}<br>`;  
+    }  
+}  
+  
+document.getElementById("fmr").innerHTML = resultText;
+
+}
+</style>
+</head>
+
+
+<body>
+
+<header>
+    <h1>SDIHS</h1>
+    <h2 style="font-size:30px;">Tlevers:LEARN EASY</h2>
+</header>
+
+ <!-- TOP NAVIGATION -->
+<ul class="nav">
+  <li class="dropdown">
+<ul>   <a href="#">Home</a>
+    <div class="dropdown-content">
+      <a href="#" onclick="loadContent('mission')">Mission</a>
+      <a href="#" onclick="loadContent('vission')">Vission</a>
+<a href="#" onclick="loadContent('core values')">Core Values</a>
+</ul>
+    </div>
+  </li>
+
+  <!-- ACTIVITIES DROPDOWN -->
+  <li class="dropdown">
+    <a href="#">Activities</a>
+    <div class="dropdown-content">
+      <a href="#" onclick="loadContent('activity1')">Activity 1</a>
+      <a href="#" onclick="loadContent('activity2')">Activity 2</a>
+<a href="#" onclick="loadContent('activity3')">Activity 3</a>
+    </div>
+  </li>
+
+  <!-- ASSESSMENT DROPDOWN -->
+  <li class="dropdown">
+    <a href="#">Assessment</a>
+    <div class="dropdown-content">
+      <a href="#" onclick="loadContent('assessment1')">Assessment 1</a>
+      <a href="#" onclick="loadContent('assessment2')">Assessment 2</a>
+  <a href="#" onclick="loadContent('assessment3')">Assessment 3</a>
+    </div>
+  </li>
+
+  <!-- REFERENCES DROPDOWN -->
+  <li class="dropdown">
+    <a href="#">References</a>
+    <div class="dropdown-content">
+      <a href="#" onclick="loadContent('reference')">Reference1</a>
+<a href="#" onclick="loadContent('reference2')">Reference2</a>
+    </div>
+  </li>
+
+  <!-- ABOUT DROPDOWN -->
+  <li class="dropdown">
+    <a href="#">About</a>
+    <div class="dropdown-content">
+      <a href="#" onclick="loadContent('about')">Group Members</a>
+    </div>
+  </li>
+</ul>
+
+
+        <!-- SIDEBAR -->
+        <div class="container">
+<aside class="sidebar">
+            <ul>
+                <li><a href="#" onclick="loadContent('content')">Content</a></li>
+                <li><a href="#" onclick="loadContent('performance')">Performance Standard</a></li>
+                <li><a href="#" onclick="loadContent('standard')">Content Standard</a></li>
+                <li><a href="#" onclick="loadContent('competencies')">Learning Competencies</a></li>
+                <li><a href="#" onclick="loadContent('objectives')">Objectives</a></li>
+</ul>
+</aside>
+
+          
+        </nav>
+
+        <!-- MAIN CONTENT -->
+        <article id="content">
+            <h1>Batang Santo likas na matalino, mabait, at aktibo!</h1>
+            <h2>WELCOME TO OUR PERFORMANCE</h2>
+        </article>
+
+    </div>
+</section>
+
+<footer>
+    <p>© 2025 SDIHS</p>
+</footer>
+
+<script>
+function loadContent(section) {
+
+    const content = document.getElementById("content");
+
+    if (section === "about") {
+        content.innerHTML = `
+            <h2>About</h2>
+            <p><strong>About Us: Grade 10 Student from section Pulag,Who bring ICT to live! Representing the group members of TLE Verse! LEARN EASY! <br>Group Members:</strong></p>
+            <ul>
+                <li>
+                    <a href="" target="_blank">
+                        John Paul Monreal
+                    </a>
+                </li>
+                <li>
+                    <a href="" target="_blank">
+                        Vhianca P. Cello
+                    </a>
+                </li>
+                <li>
+                    <a href="" target="_blank">
+                        Keren Moncada 
+                    </a>
+                </li>
+                <li>
+                    <a href="" target="_blank">
+                        Hanna Eustaqio
+                    </a>
+                </li>
+                <li>
+                    <a href="" target="_blank">
+                        Angela Lozano
+                    </a>
+                </li>
+            </ul>
+        `;
+    }
+else if (section === 'mission') {
+        content.innerHTML = `
+            <h1 style="color:orange; font-family:'Curlz MT'; font-size:200%;border:5px solid black"><i>Mission</i></h1>
+
+<p style="font-size:200%"><small><strong>We dream of Filipinos who passionately love their country and whose values and competencies enable them to realize their full potential and contribute meaningfully to building the nation. As a learner-centered public institution, the Department of Education continuously improves itself to better serve its stakeholders.<strong></small></b></h3>
+            <p>
+                
+        `;
+    }
+
+else if (section === 'vission') {
+        content.innerHTML = `
+           <h1 style="color: violet; border:5px solid black"><i>Vision</i></h1>
+        
+
+<p><strong>To protect and promote the right of every Filipino to quality, equitable, culture-based, and complete basic education where:<strong><br>
+
+<p><i>Students learn in a child-friendly, gender-sensitive, safe, and motivating environment</i><br>
+
+<br><i>Teachers facilitate learning and constantly nurture every learner</i><br>
+
+<br><i>Administrators and staff, as stewards of the institution, ensure an enabling and supportive environment for effective learning to happen</i><br>
+
+<br><i>Family, community, and other stakeholders are actively engaged and share responsibility for developing life-long learners.</i><br></p></b></h3>
+            <p>
+                
+        `;
+    }
+else if (section === 'core values') {
+        content.innerHTML = `
+            <h1 style="color:orange; font-family:'Curlz MT'; font-size:250%;border:5px solid black"><i>Core Values</i></h1>
+            
+<p><h1 <ins>MAKA-Diyos <br>MAKA-Tao <br>MAKA-Kalikasan <br>MAKA-Bansa</p></ins>
+ </b></h3>
+            <p>
+                
+        `;
+    }
+if(section==="activity1"){
+content.innerHTML=`
+<h2>Activity 1 – Flip Card (1–10)</h2>
+
+<p>1. Tool used to cut food</p><input id="a1"><p id="r1"></p>
+<p>2. Tool used to stir food</p><input id="a2"><p id="r2"></p>
+<p>3. Tool used to pick food</p><input id="a3"><p id="r3"></p>
+<p>4. Tool used to fry food</p><input id="a4"><p id="r4"></p>
+<p>5. Tool used to boil food</p><input id="a5"><p id="r5"></p>
+<p>6. Used to place food</p><input id="a6"><p id="r6"></p>
+<p>7. Used to drink water</p><input id="a7"><p id="r7"></p>
+<p>8. Used to cook food</p><input id="a8"><p id="r8"></p>
+<p>9. Stores cold food</p><input id="a9"><p id="r9"></p>
+<p>10. Used to chop food</p><input id="a10"><p id="r10"></p>
+
+<button onclick="checkActivity1()">Submit</button>
+`;
+}
+
+if(section==="activity2"){
+content.innerHTML=`
+<h2>Activity 2 – True or False (1–10)</h2>
+
+<p>1. Food safety is important</p>
+<input type="radio" name="q1" value="true">True
+<input type="radio" name="q1" value="false">False
+<p id="tf1"></p>
+
+<p>2. Knife is a kitchen tool</p>
+<input type="radio" name="q2" value="true">True
+<input type="radio" name="q2" value="false">False
+<p id="tf2"></p>
+
+<p>3. Plate is used to cook food</p>
+<input type="radio" name="q3" value="true">True
+<input type="radio" name="q3" value="false">False
+<p id="tf3"></p>
+
+<p>4. Hospitality serves guests</p>
+<input type="radio" name="q4" value="true">True
+<input type="radio" name="q4" value="false">False
+<p id="tf4"></p>
+
+<p>5. Clean kitchen is important</p>
+<input type="radio" name="q5" value="true">True
+<input type="radio" name="q5" value="false">False
+<p id="tf5"></p>
+
+<button onclick="checkActivity2()">Submit</button>
+`;
+}
+
+if(section==="activity3"){
+content.innerHTML=`
+<h2>Activity 3 – Match (1–10)</h2>
+
+<p>1. Knife →</p><select id="m1"><option></option><option value="cut">Cut</option><option value="cook">Cook</option></select><p id="r1"></p>
+<p>2. Spoon →</p><select id="m2"><option></option><option value="stir">Stir</option><option value="cut">Cut</option></select><p id="r2"></p>
+<p>3. Fork →</p><select id="m3"><option></option><option value="pick">Pick</option><option value="cook">Cook</option></select><p id="r3"></p>
+<p>4. Pan →</p><select id="m4"><option></option><option value="fry">Fry</option><option value="drink">Drink</option></select><p id="r4"></p>
+<p>5. Pot →</p><select id="m5"><option></option><option value="boil">Boil</option><option value="cut">Cut</option></select><p id="r5"></p>
+<p>6. Plate →</p><select id="m6"><option></option><option value="serve">Serve</option><option value="cook">Cook</option></select><p id="r6"></p>
+<p>7. Glass →</p><select id="m7"><option></option><option value="drink">Drink</option><option value="cut">Cut</option></select><p id="r7"></p>
+<p>8. Stove →</p><select id="m8"><option></option><option value="cook">Cook</option><option value="serve">Serve</option></select><p id="r8"></p>
+<p>9. Refrigerator →</p><select id="m9"><option></option><option value="store">Store</option><option value="cook">Cook</option></select><p id="r9"></p>
+<p>10. Cutting Board →</p><select id="m10"><option></option><option value="chop">Chop</option><option value="drink">Drink</option></select><p id="r10"></p>
+
+<button onclick="checkMatch()">Submit</button>
+`;
+}
+
+
+if(section==="assessment1"){
+content.innerHTML=`
+<h2>Assessment 1 – Crossword</h2>
+
+1. Tool for cooking food<br>  
+<input id="cw1"><br><br>  
+
+2. Hot drink made from beans<br>  
+<input id="cw2"><br><br>  
+
+3. Sweet frozen dessert<br>  
+<input id="cw3"><br><br>  
+
+4. Round bread made from wheat<br>  
+<input id="cw4"><br><br>  
+
+5. Fruit that is yellow and long<br>  
+<input id="cw5"><br><br>  
+
+6. Vegetable that is orange<br>  
+<input id="cw6"><br><br>  
+
+7. Dairy product made from milk<br>  
+<input id="cw7"><br><br>  
+
+8. Grain used to make rice dishes<br>  
+<input id="cw8"><br><br>  
+
+9. Fish often eaten raw<br>  
+<input id="cw9"><br><br>  
+
+10. Italian pasta dish<br>  
+<input id="cw10"><br><br>  
+
+<button onclick="cw()">Submit</button>  
+<p id="cwr"></p>  
+`;
+
+}
+
+if(section==="assessment2"){
+content.innerHTML=`
+<h2>Assessment 2 – Quiz</h2>
+
+1. What industry serves guests?<br>  
+<input type="radio" name="q1" value="hospitality">Hospitality<br>  
+<input type="radio" name="q1" value="farming">Farming<br><br>  
+
+2. What do chefs use to cook?<br>  
+<input type="radio" name="q2" value="pan">Pan<br>  
+<input type="radio" name="q2" value="spoon">Spoon<br><br>  
+
+3. Where do cows live?<br>  
+<input type="radio" name="q3" value="farm">Farm<br>  
+<input type="radio" name="q3" value="restaurant">Restaurant<br><br>  
+
+4. Main ingredient in bread?<br>  
+<input type="radio" name="q4" value="wheat">Wheat<br>  
+<input type="radio" name="q4" value="apple">Apple<br><br>  
+
+5. Frozen water dessert?<br>  
+<input type="radio" name="q5" value="ice cream">Ice cream<br>  
+<input type="radio" name="q5" value="coffee">Coffee<br><br>  
+
+6. Color of a carrot?<br>  
+<input type="radio" name="q6" value="orange">Orange<br>  
+<input type="radio" name="q6" value="green">Green<br><br>  
+
+7. Where does milk come from?<br>  
+<input type="radio" name="q7" value="cow">Cow<br>  
+<input type="radio" name="q7" value="chicken">Chicken<br><br>  
+
+8. What is sushi made from?<br>  
+<input type="radio" name="q8" value="rice">Rice<br>  
+<input type="radio" name="q8" value="bread">Bread<br><br>  
+
+9. Fruit that is yellow and curved?<br>  
+<input type="radio" name="q9" value="banana">Banana<br>  
+<input type="radio" name="q9" value="apple">Apple<br><br>  
+
+10. Italian dish made of pasta?<br>  
+<input type="radio" name="q10" value="spaghetti">Spaghetti<br>  
+<input type="radio" name="q10" value="sushi">Sushi<br><br>  
+
+<button onclick="quiz()">Submit</button>  
+<p id="qr"></p>  
+`;
+
+}
+
+if(section==="assessment3"){
+content.innerHTML=`
+<h2>Assessment 3 – Find the Mistake</h2>
+
+1. Hospitallity<br>  
+<input id="fm1"><br><br>  
+
+2. Restuarant<br>  
+<input id="fm2"><br><br>  
+
+3. Receipe<br>  
+<input id="fm3"><br><br>  
+
+4. Vegetabel<br>  
+<input id="fm4"><br><br>  
+
+5. Bananna<br>  
+<input id="fm5"><br><br>  
+
+6. Carrotte<br>  
+<input id="fm6"><br><br>  
+
+7. Chiken<br>  
+<input id="fm7"><br><br>  
+
+8. Tomatto<br>  
+<input id="fm8"><br><br>  
+
+9. Spagetti<br>  
+<input id="fm9"><br><br>  
+
+10. Icecreem<br>  
+<input id="fm10"><br><br>  
+
+<button onclick="fm()">Submit</button>  
+<p id="fmr"></p>  
+`;
+
+}
+
+
+
+
+else if (section === 'reference') {
+        content.innerHTML = `
+            <h2>REFERENCE1<h2>
+            <h3><b>TECNOLOGY AND LIVELIHOOD EDUCATION: SKILLS FOR LIFE AND CAREER (textbook of grade 7)<br>
+<br>
+authors:<br>
+Cecilia A. Caraan, MA IE <br>
+Amelia R. Lumaban, LPT<br>
+Daryl Joe C. Mercado, LPT, MAIE-HRM<br>
+Carl Kervin M. Sapungan, EdD</b></h3>
+            <p>
+                
+        `;
+    }
+
+else if (section === 'reference2') {
+        content.innerHTML = `
+            <h2>REFERENCE2<h2>
+            <h3><b>The other sources are from Google and Chatgpt App. </b></h3>
+            <p>
+                
+        `;
+    }
+
+
+else if (section === 'content') {
+        content.innerHTML = `
+            <h2> CONTENT<h2>
+            <h3><b>
+CHAPTER 1
+<br>
+Lesson 1: Fundamentals of Hospitality and Tourism Industry<br>
+
+In this lesson, students learn how hospitality and tourism work together as an industry. The focus is on how people are served and taken care of, especially guests, visitors, and customers. Students understand the roles of workers in hotels, restaurants, travel services, and tourist attractions. Emphasis is placed on proper behavior, good attitude, and respect when dealing with guests. This lesson also highlights the importance of teamwork and responsibility because hospitality and tourism services require cooperation among workers to give guests a positive experience.
+<br>
+<br>
+
+Lesson 2: Issues, Challenges, Trends, and Innovations in the Hospitality and Tourism Industry<br>
+
+This lesson discusses the different problems and situations faced by the hospitality and tourism industry. Students learn how issues like cleanliness, customer complaints, safety, and environmental care affect services. The lesson also explains how the industry adapts to changes, such as new customer needs and the use of technology. Students are introduced to current trends like online reservations, improved customer service, and eco-friendly practices. The focus is on how innovation helps the industry improve services and overcome challenges.
+<br><br>
+
+CHAPTER 2<br>
+
+Lesson 3: Food Preparation and Food Service Industry<br>
+
+In this lesson, students explore how food is prepared and served in different food service settings. The discussion includes the proper flow of work from preparation to serving food. Students learn the importance of cleanliness, proper handwashing, and safe food handling to avoid food-related problems. The lesson also emphasizes discipline, cooperation, and following rules in the kitchen. Students understand that good food service is not only about taste but also about safety and proper presentation.
+<br><br>
+
+Lesson 4: Food Preparation and Food Service Tools and Equipment<br>
+
+This lesson focuses on the common tools and equipment used in food preparation and food service. Students learn how each tool is used correctly and safely in the kitchen. The discussion includes proper handling to avoid accidents and correct cleaning after use. Students are also taught the importance of storing tools and equipment properly to maintain cleanliness and order in the kitchen. This lesson helps students develop responsibility and awareness when using kitchen tools.<br><br>
+
+CHAPTER 5<br>
+
+Lesson 5: Food Selection, Preparation, and Cooking
+<br>
+This lesson teaches students how to choose ingredients properly and prepare them before cooking. The discussion includes checking food quality, washing ingredients, and preparing them according to the recipe. Students also learn basic cooking methods and the importance of following correct procedures. Emphasis is given to safety, cleanliness, and proper timing during cooking. The lesson helps students understand that careful preparation leads to better and safer food.
+<br><br>
+
+
+Lesson 6: Conversion of Units of Measurement<br>
+
+In this lesson, students practice using and converting units of measurement needed in food preparation. The discussion focuses on measuring ingredients correctly and converting units when needed in recipes. Students learn why accuracy is important to achieve the desired result in cooking. The lesson also helps students develop basic math skills that are useful in the kitchen. Through this lesson, students understand that correct measurement ensures consistency and prevents mistakes in food preparation. 
+</b></h3>
+            <p>
+                
+        `;
+    }
+
+    else if (section === 'performance') {
+        content.innerHTML = `
+            <h2> PERFORMANCE STANDARD</h2>
+            <p> <b>
+Chapter 1<br>
+Lesson 1&2 :<br>
+- Explain the meaning and importance of hospitality and tourism.<br>
+- Identify the different sectors of the hospitality and tourism industry.<br>
+- Describe the key characteristics of the industry.<br>
+
+<br>
+Chapter 2<br>
+Lesson 3:The learner prepares and serves food according to industry standards, demonstrating basic skills in food preparation and service.<br>
+Lesson 4:The learner properly uses and maintains tools and equipment for food preparation and service.<br>
+<br>
+Chapter 3<br>
+Lesson 5 :The learner selects, prepares, and cooks food according to given standards and recipes..<br>
+Lesson 6:The learner accurately converts units of measurement used in food preparation and service.<br></b
+ </p>
+        `;
+    }
+
+   else if (section === 'standard') {
+        content.innerHTML = `
+            <h2> CONTENT STANDARD</h2>
+            <p><b>
+Chapter 1<br>
+Lesson 1 & 2<br>
+-The learner understands the concepts, principles, and practices in the hospitality and tourism industry.<br>
+<br><br>
+Chapter 2<br>
+Lesson 3<br>
+-The learner understands the principles and practices of food preparation and service in the hospitality industry.<br>
+Lesson 4<br>
+-The learner understands the use, maintenance, and safety of tools and equipment in food preparation and service.<br>
+<br>
+<br>
+Chapter 3<br>
+Lesson 5&6<br>
+- The learner understands the principles of food selection, preparation, and cooking techniques.</b></p>
+        `;
+    }
+
+else if (section === 'competencies') {
+        content.innerHTML = `
+            <h2>LEARNING COMPETENCIES</h2>
+            <p><b>
+
+Chapter 1  <br>
+Lesson 1 & 2: <br>
+    - Discuss the meaning and importance of hospitality and tourism.<br>
+    - Identify and describe the different sectors of the hospitality and tourism industry.<br>
+   - Explain the key characteristics of the industry.<br>
+<br>
+Chapter 2<br>
+Lesson 3:<br>
+  - Identify and describe different types of food service methods.<br>
+   - Demonstrate basic food preparation techniques.<br>
+Lesson 4:   <br>
+   - Identify and classify tools and equipment used in food preparation and service.<br>
+     - Explain the proper use and maintenance of food service equipment.<br>
+      - Demonstrate safe handling of tools and equipment.<br>
+
+<br>
+Chapter 3<br>
+Lesson 5: <br>Apply principles of food selection and preparation.<br>
+        - Prepare ingredients and cook food using appropriate methods.<br>
+        - Demonstrate proper cooking techniques and safety practices.<br>
+Lesson 6:<br>
+- Explain the importance of accurate measurement in food preparation.<br>
+  - Convert units of measurement (e.g., grams to kilograms, cups to milliliters<br>
+    - Apply conversion skills in practical food preparation tasks.</b></p>
+        `;
+    }
+
+else if (section === 'objectives') {
+        content.innerHTML = `
+            <h2>OBJECTIVE</h2>
+            <p><b>
+Chapter 1<br>
+Lesson 1 &2: <br>  
+ - Explain the meaning and importance of hospitality and tourism.<br>
+        - Identify the different sectors of the hospitality and tourism industry.<br>
+        - Describe the key characteristics of the industry.
+<br>
+<br>
+Chapter 2<br>
+Lesson 3: <br>    
+ - Explain the importance of food preparation and service in the hospitality industry.<br>
+  - Identify different types of food service methods.<br>
+  - Demonstrate basic food preparation techniques.<br>
+Lesson 4:  <br>
+  - Identify and classify tools and equipment used in food preparation and service. <br>
+ -Explain the proper use and maintenance of food service equipment. <br>  - Demonstrate safe handling of tools and equipment.<br><br>
+Chapter 3<br>
+Lesson 5 & 6: <br>
+- Explain the importance of accurate measurement in food preparation.<br>
+  - Convert units of measurement (e.g., grams to kilograms, cups to milliliters).<br>
+  - Apply conversion skills in practical food preparation tasks.</b></p>
+        `;
+    }
+
+}
+
+</script>
+
+</body>
+</html>
+
+    
